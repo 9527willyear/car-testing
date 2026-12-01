@@ -47,7 +47,8 @@ export default defineConfig({
       {
         text: '诊断篇',
         items: [
-          { text: 'UDS 诊断协议', link: '/uds-diagnosis.html' }
+          { text: 'UDS 诊断协议', link: '/uds-diagnosis.html' },
+          { text: '刷写（Flash）详解', link: '/flash-detail.html' }
         ]
       },
       {

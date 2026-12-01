@@ -209,7 +209,89 @@ on timer checkTimer                 // 2 秒超时检查
 | `testWaitForSignalMatch(...)` | 等待信号达到某值 |
 | `absTimeToNs()` | 时间单位换算 |
 
-## 10. 练习题
+## 10. CAPL 诊断编程：发 UDS 请求验证响应
+
+诊断方向的核心实操：用 CAPL 发诊断请求（比如读 VIN、读 DTC）、验证 ECU 的响应。CAPL 有专门的**诊断对象** `diagRequest` 和 `diagResponse`。
+
+### 诊断对象和基本用法
+
+```capl
+variables
+{
+  diagRequest  req;      // 诊断请求对象
+  diagResponse resp;     // 诊断响应对象
+  msTimer      timeout;
+  int          respReceived = 0;
+}
+
+on key 'r'                        // 按 r 读 VIN
+{
+  // 构造请求：0x22 读 DID F190（VIN）
+  diagSetParameter(req, "F190_Read", "");    // 设置参数（按诊断描述）
+  req.byte(0) = 0x22;
+  req.byte(1) = 0xF1;
+  req.byte(2) = 0x90;
+  respReceived = 0;
+  
+  diagSendRequest(req);            // 发送诊断请求
+  write("已发送读 VIN 请求");
+  setTimer(timeout, 2000);         // 2 秒超时
+}
+
+// 收到诊断响应时触发
+diagResponse *
+{
+  respReceived = 1;
+  if (this.byte(0) == 0x62)        // 正响应（0x22+0x40）
+    write("✅ 读到 VIN，正响应");
+  else if (this.byte(0) == 0x7F)   // 负响应
+    write("❌ 负响应，NRC=0x%02X", this.byte(2));
+}
+
+on timer timeout                  // 超时检查
+{
+  if (respReceived == 0)
+    write("❌ 超时：2 秒内未收到诊断响应");
+}
+```
+
+> **关键点**：`diagRequest` 构造请求、`diagSendRequest` 发送、`diagResponse *` 事件接收响应。验证逻辑就是 UDS 章的规则（正响应 = SID+0x40、负响应 0x7F+NRC）。
+
+### 用测试函数等待响应（更规范）
+
+测试场景有专用的等待函数，比定时器更简洁：
+
+```capl
+on key 't'                          // 按 t 执行诊断测试
+{
+  diagSendRequest(req);
+  
+  // 等待诊断响应，最多 2 秒
+  if (testWaitForDiagResponse(resp, 2000) == 1)
+  {
+    if (resp.byte(0) == 0x62)
+      write("✅ 测试通过：正响应");
+    else
+      write("❌ 测试失败：收到负响应 NRC=0x%02X", resp.byte(2));
+  }
+  else
+    write("❌ 测试失败：超时未响应");
+}
+```
+
+> **testWaitForDiagResponse**：阻塞等待诊断响应，返回 1=收到，0=超时。这是写诊断用例的标准方式。
+
+### 常用诊断函数速查
+
+| 函数 | 作用 |
+| --- | --- |
+| `diagSendRequest(req)` | 发送诊断请求 |
+| `diagSetParameter(req, name, val)` | 设置请求参数 |
+| `diagResponse *` | 诊断响应事件 |
+| `testWaitForDiagResponse(resp, ms)` | 等待诊断响应（超时） |
+| `diagGetRespError()` | 获取响应错误码 |
+
+## 11. 练习题
 
 **练习 1**：写 CAPL 代码，按 's' 键发送 ID 0x100、数据为 `01 02 03 04` 的报文。
 
@@ -259,4 +341,5 @@ on key 'c'
 - 核心动作：`output()` 发报文、`this.信号名` 读信号、`setTimer` 定时
 - 加载 DBC 后用信号名赋值/读取，自动换算，不用手算 bit
 - 自动化模式：发激励 → 等响应 → 超时判失败
-- 会 CAPL = 能写自动化用例，是车载测试进阶的关键技能
+- **诊断编程**：`diagRequest` 构造 UDS 请求、`diagResponse *` 接收响应、`testWaitForDiagResponse` 等待验证
+- 会 CAPL = 能写自动化用例 + 诊断自动化，是车载测试进阶的关键技能

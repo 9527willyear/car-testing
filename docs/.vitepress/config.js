@@ -25,7 +25,8 @@ export default defineConfig({
         text: '入门篇',
         items: [
           { text: '车载测试是什么', link: '/intro.html' },
-          { text: '汽车电子基础', link: '/automotive-electronics.html' }
+          { text: '汽车电子基础', link: '/automotive-electronics.html' },
+          { text: 'AUTOSAR 架构基础', link: '/autosar.html' }
         ]
       },
       {
@@ -34,7 +35,8 @@ export default defineConfig({
           { text: 'CAN 总线详解', link: '/can-bus.html' },
           { text: 'DBC 文件与信号解析', link: '/dbc-signal.html' },
           { text: 'LIN 总线详解', link: '/lin-bus.html' },
-          { text: '车载以太网与 SOME/IP、DoIP', link: '/automotive-ethernet.html' }
+          { text: '车载以太网与 SOME/IP、DoIP', link: '/automotive-ethernet.html' },
+          { text: '网络管理（NM）详解', link: '/network-management.html' }
         ]
       },
       {
@@ -48,7 +50,8 @@ export default defineConfig({
         text: '诊断篇',
         items: [
           { text: 'UDS 诊断协议', link: '/uds-diagnosis.html' },
-          { text: '刷写（Flash）详解', link: '/flash-detail.html' }
+          { text: '刷写（Flash）详解', link: '/flash-detail.html' },
+          { text: '诊断规范与 Diva 自动化', link: '/diagnostic-spec.html' }
         ]
       },
       {

@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   title: '车载测试学习手册',
-  description: '车载测试从入门到面试：CAN总线、CANoe、CAPL、UDS诊断、台架测试',
+  description: '车载测试从入门到面试：CAN总线、CANoe、CAPL、UDS诊断、台架测试、车机、智驾、OTA',
 
   base: '/car-testing/', // 根据你的仓库名称进行调整
 
@@ -29,10 +29,12 @@ export default defineConfig({
         ]
       },
       {
-        text: 'CAN 总线',
+        text: '总线篇',
         items: [
           { text: 'CAN 总线详解', link: '/can-bus.html' },
-          { text: 'DBC 文件与信号解析', link: '/dbc-signal.html' }
+          { text: 'DBC 文件与信号解析', link: '/dbc-signal.html' },
+          { text: 'LIN 总线详解', link: '/lin-bus.html' },
+          { text: '车载以太网与 SOME/IP、DoIP', link: '/automotive-ethernet.html' }
         ]
       },
       {
@@ -52,7 +54,13 @@ export default defineConfig({
         text: '测试实战',
         items: [
           { text: '测试类型与流程', link: '/test-process.html' },
-          { text: 'Python 自动化车载测试', link: '/python-can.html' }
+          { text: '台架搭建详解', link: '/bench-setup.html' },
+          { text: '测试用例设计方法', link: '/testcase-design.html' },
+          { text: '车机测试（IVI）', link: '/ivi-testing.html' },
+          { text: 'OTA 测试', link: '/ota-testing.html' },
+          { text: '智驾测试入门（ADAS）', link: '/adas-testing.html' },
+          { text: 'Python 自动化车载测试', link: '/python-can.html' },
+          { text: '常见问题排查手册', link: '/troubleshooting.html' }
         ]
       },
       {

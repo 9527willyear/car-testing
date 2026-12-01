@@ -1,0 +1,16 @@
+{
+  "name": "car-testing",
+  "version": "1.0.0",
+  "description": "车载测试学习手册：CAN总线/CANoe/CAPL/UDS诊断/台架测试",
+  "type": "module",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "keywords": ["车载测试", "CAN", "CANoe", "UDS", "CAPL"],
+  "license": "ISC",
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}

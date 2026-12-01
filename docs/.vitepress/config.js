@@ -1,0 +1,70 @@
+import { defineConfig } from 'vitepress'
+
+export default defineConfig({
+  title: '车载测试学习手册',
+  description: '车载测试从入门到面试：CAN总线、CANoe、CAPL、UDS诊断、台架测试',
+
+  base: '/car-testing/', // 根据你的仓库名称进行调整
+
+  themeConfig: {
+    search: {
+      provider: 'local'
+    },
+
+    nav: [
+      { text: '首页', link: '/' },
+      { text: '车载测试概述', link: '/intro.html' },
+      { text: 'CAN总线', link: '/can-bus.html' },
+      { text: 'CANoe工具', link: '/canoe-tool.html' },
+      { text: 'UDS诊断', link: '/uds-diagnosis.html' },
+      { text: '面试宝典', link: '/interview.html' }
+    ],
+
+    sidebar: [
+      {
+        text: '入门篇',
+        items: [
+          { text: '车载测试是什么', link: '/intro.html' },
+          { text: '汽车电子基础', link: '/automotive-electronics.html' }
+        ]
+      },
+      {
+        text: 'CAN 总线',
+        items: [
+          { text: 'CAN 总线详解', link: '/can-bus.html' },
+          { text: 'DBC 文件与信号解析', link: '/dbc-signal.html' }
+        ]
+      },
+      {
+        text: '工具篇',
+        items: [
+          { text: 'CANoe 工具实战', link: '/canoe-tool.html' },
+          { text: 'CAPL 脚本编程', link: '/capl.html' }
+        ]
+      },
+      {
+        text: '诊断篇',
+        items: [
+          { text: 'UDS 诊断协议', link: '/uds-diagnosis.html' }
+        ]
+      },
+      {
+        text: '测试实战',
+        items: [
+          { text: '测试类型与流程', link: '/test-process.html' },
+          { text: 'Python 自动化车载测试', link: '/python-can.html' }
+        ]
+      },
+      {
+        text: '面试宝典',
+        items: [
+          { text: '车载测试面试题', link: '/interview.html' }
+        ]
+      }
+    ],
+
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/9527willyear/car-testing' }
+    ]
+  }
+})

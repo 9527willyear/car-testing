@@ -1,0 +1,1 @@
+import{_ as o,c as a,o as s,ag as r}from"./chunks/framework.D_N_7b95.js";const h=JSON.parse('{"title":"CAN 总线详解","description":"","frontmatter":{},"headers":[],"relativePath":"can-bus.md","filePath":"can-bus.md"}'),n={name:"can-bus.md"};function e(d,t,l,i,p,u){return s(),a("div",null,[...t[0]||(t[0]=[r("",93)])])}const c=o(n,[["render",e]]);export{h as __pageData,c as default};

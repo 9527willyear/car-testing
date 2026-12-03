@@ -1,0 +1,1 @@
+import{_ as r,c as e,o as a,ag as d}from"./chunks/framework.D_N_7b95.js";const p=JSON.parse('{"title":"车载测试学习手册","description":"","frontmatter":{},"headers":[],"relativePath":"index.md","filePath":"index.md"}'),o={name:"index.md"};function n(i,t,l,s,h,u){return a(),e("div",null,[...t[0]||(t[0]=[d("",11)])])}const _=r(o,[["render",n]]);export{p as __pageData,_ as default};

@@ -1,0 +1,1 @@
+import{_ as a,c as n,o as p,ag as e}from"./chunks/framework.D_N_7b95.js";const h=JSON.parse('{"title":"CAPL 脚本编程","description":"","frontmatter":{},"headers":[],"relativePath":"capl.md","filePath":"capl.md"}'),t={name:"capl.md"};function l(i,s,c,o,d,r){return p(),n("div",null,[...s[0]||(s[0]=[e("",52)])])}const g=a(t,[["render",l]]);export{h as __pageData,g as default};

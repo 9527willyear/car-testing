@@ -1,0 +1,1 @@
+import{_ as a,c as s,o as n,ag as e}from"./chunks/framework.D_N_7b95.js";const u=JSON.parse('{"title":"LIN 总线详解","description":"","frontmatter":{},"headers":[],"relativePath":"lin-bus.md","filePath":"lin-bus.md"}'),r={name:"lin-bus.md"};function o(d,t,l,p,i,c){return n(),s("div",null,[...t[0]||(t[0]=[e("",94)])])}const b=a(r,[["render",o]]);export{u as __pageData,b as default};

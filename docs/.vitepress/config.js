@@ -47,6 +47,15 @@ export default defineConfig({
         ]
       },
       {
+        text: 'ADB 调试篇',
+        items: [
+          { text: 'ADB 基础：环境搭建与连接', link: '/adb-basics.html' },
+          { text: 'logcat 详解：车机日志抓取', link: '/adb-logcat.html' },
+          { text: 'adb shell 命令详解', link: '/adb-shell.html' },
+          { text: 'Monkey 稳定性测试与实战', link: '/adb-monkey.html' }
+        ]
+      },
+      {
         text: '诊断篇',
         items: [
           { text: 'UDS 诊断协议', link: '/uds-diagnosis.html' },
